@@ -7,3 +7,9 @@ Plain static files, no build step. Host `index.html`, `app.js` and `content.js` 
 - The introduction, the Micron panel, links and email address are in `index.html`.
 - The first design is in the Git history (tag `v1`).
 - "Book a 1:1" form: set `bookingEndpoint` in `content.js` to a form service address (JSON POST) for direct delivery. While empty, it opens a filled-in email draft. `#book` at the end of the site address opens the form.
+
+## Hosting on GitHub Pages
+
+Settings, Pages, "Deploy from a branch", branch `main`, folder `/ (root)`. Every push to `main` goes live at https://shraddeb.github.io/SD_Portfolio/
+
+`share.png` is the picture shown when the link is shared. If the address changes, update the links to it at the top of `index.html`.
