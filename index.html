@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Shraddha Debata</title>
+<meta name="claude:search" content="Personal portfolio website of Shraddha Debata, a machine learning engineer and AI graduate student. Visitors read project case studies, work experience, skills and education, and drag pins on a live chip-routing puzzle. Bright yellow and violet, like a chip layout. Also a resume site or CV page.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Machine learning engineer working on model evaluation, applied AI and data pipelines. M.S. AI at San José State University.">
+<meta property="og:title" content="Shraddha Debata, machine learning engineer">
+<meta property="og:description" content="Projects and experience in model evaluation, applied AI and data pipelines.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<style>
+:root{color-scheme:light dark;--sun:#ffd32a;--vio:#3b1d8f;--vio2:#4c2ba8;--via:#ff5b3a;--dark:#1c1038;
+--bg:light-dark(#fff,#170d2e);--ink:light-dark(#1c1038,#f3effc);--dim:light-dark(#57496f,#bdb0d8);--line:light-dark(#d9d2e8,#3d2d62);--bar:light-dark(#3b1d8f,#ffd32a);--bar2:light-dark(#b9a9e2,#7d62c4);--soft:light-dark(#f1ecfb,#231543)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2,h3{font-stretch:115%;line-height:1.07;font-weight:750;text-wrap:balance}
+h1{font-size:clamp(38px,5vw,62px)}h2{font-size:clamp(30px,3.6vw,44px)}h3{font-size:clamp(22px,2.2vw,28px);line-height:1.15}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--via);outline-offset:3px}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+section{padding-block:clamp(48px,7vw,96px)}
+.sun{background:var(--sun);color:var(--dark)}
+header{position:sticky;top:0;z-index:5}
+header .w{display:flex;align-items:center;gap:4px 22px;min-height:56px}
+header b{margin-right:auto;font-stretch:115%}
+header a{text-decoration:none;padding:12px 0;font-weight:550}header a:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);min-height:min(680px,calc(100vh - 56px))}
+.say{padding:clamp(28px,4vw,64px) clamp(20px,4vw,64px) clamp(28px,4vw,64px) max(16px,3vw,calc((100vw - 1240px)/2 + 3vw));display:flex;flex-direction:column;justify-content:center;gap:20px}
+.say .big{font-size:clamp(19px,1.9vw,24px);line-height:1.35;font-weight:550;max-width:27em}
+.say p{max-width:36em}
+.go{display:flex;flex-wrap:wrap;gap:10px}
+.go a,button{font:inherit;font-weight:650;min-height:46px;padding:10px 18px;border-radius:4px;border:2px solid var(--dark);background:none;color:var(--dark);text-decoration:none;cursor:pointer;display:inline-flex;align-items:center}
+.go a:first-child{background:var(--dark);color:#fff}
+.go a:hover,button:hover{background:var(--vio);color:#fff}
+.board{background:var(--vio);color:#fff;display:flex;flex-direction:column}
+#net{display:block;width:100%;flex:1;min-height:340px;height:0}
+#net .pin{cursor:grab;touch-action:none}#net .pin:focus{outline:none}#net .pin:focus-visible .p{stroke:var(--via);stroke-width:5}
+.ctl{padding:14px clamp(16px,2vw,28px) 20px;background:var(--dark);display:grid;gap:10px}
+.ctl p{font-size:15px;line-height:1.45}.ctl div{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ctl button{border-color:#fff;color:#fff;font-size:15px;min-height:44px;padding:6px 14px}.ctl button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:var(--dark)}
+#read{font-weight:650;font-variant-numeric:tabular-nums}
+.news{padding-block:clamp(32px,4vw,52px);background:var(--soft)}
+.news .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:20px 40px}
+.news h2{font-size:26px}.news small{color:var(--dim);font-size:14px}
+.news li{display:grid;grid-template-columns:6em minmax(0,1fr);gap:16px;padding:9px 0}.news time{font-weight:700}
+.job:not(:last-child),.proj:not(:last-child){border-bottom:1px solid var(--line)}
+.proj{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px clamp(28px,5vw,80px);padding-block:clamp(32px,4.5vw,60px)}
+.proj>div{display:grid;gap:14px;align-content:start}.meta{color:var(--dim);font-size:15px}
+.proj .lead{font-size:18.5px;line-height:1.5}
+.pts li{padding-left:20px;position:relative;margin-block:7px}.pts li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;background:var(--via)}
+figure{background:var(--soft);padding:clamp(18px,2.4vw,30px);align-self:start}
+figcaption{font-weight:700;margin-bottom:16px}
+.row{margin-top:14px}.row span{display:flex;justify-content:space-between;align-items:baseline}.row b{font-size:30px;font-stretch:115%;line-height:1.1}
+.row i{display:block;height:16px;background:var(--bar2);margin-top:6px}.row:nth-of-type(1) i{background:var(--bar)}
+.steps li{position:relative;padding:0 0 20px 34px;line-height:1.4}.steps li::before{content:"";position:absolute;left:0;top:2px;width:16px;height:16px;background:var(--bar)}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:6px;top:18px;bottom:-2px;width:4px;background:var(--bar)}.steps li:last-child{padding-bottom:0}.steps li:last-child::before{background:var(--via);border-radius:50%}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px clamp(28px,5vw,80px)}
+.two h3{font-size:20px}.two .meta{margin:4px 0 8px}
+.more{border-top:1px solid var(--line);padding-top:clamp(32px,4.5vw,60px)}
+.job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:16px clamp(28px,5vw,80px);padding-block:34px}
+.job .num{font-size:clamp(44px,5.6vw,72px);font-weight:780;font-stretch:122%;line-height:1;color:var(--bar);font-variant-numeric:tabular-nums}
+.job h3{font-size:23px}.job .pts{margin-top:10px}
+.skills dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:28px 48px;margin-top:34px}
+.violet{background:var(--vio);color:#fff}.violet dt{font-weight:750;font-size:19px;color:var(--sun);margin-bottom:4px}
+.edu li{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.2fr) minmax(0,1fr);gap:4px 24px;padding:15px 0;border-bottom:1px solid var(--line)}.edu b{font-size:18px}.edu ul{margin-top:20px}
+.end .w{display:grid;gap:20px}.end .mail{font-size:clamp(20px,3vw,34px);font-weight:700;font-stretch:112%;overflow-wrap:anywhere}
+footer{font-size:14px}
+@media(max-width:820px){.hero,.proj,.job,.news .w{grid-template-columns:minmax(0,1fr)}.hero{min-height:0}.say{padding-inline:max(16px,3vw)}#net{flex:none;height:360px}.edu li{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){header .w{gap:4px 16px}header b{font-size:15px}header a{font-size:14.5px}header a.opt{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header class="sun"><nav class="w" aria-label="Main"><b>Shraddha Debata</b><a href="#work">Projects</a><a href="#experience">Experience</a><a class="opt" href="#skills">Skills</a><a class="opt" href="#education">Education</a><a href="#contact">Contact</a></nav></header>
+<main>
+<div class="hero sun">
+ <div class="say">
+  <h1>Shraddha Debata</h1>
+  <p class="big">Machine learning engineer focused on model evaluation, applied AI and the data underneath them.</p>
+  <p>I have kept fault-detection models running on semiconductor tools at Micron, audited medical-imaging data and written LLM evaluation rubrics at Mercor, and I am now an M.S. Artificial Intelligence student at San José State University, graduating in May 2028.</p>
+  <div class="go"><a href="#work">See projects</a><a href="https://www.linkedin.com/in/shraddha-debata-59726094">LinkedIn</a><a href="https://github.com/ShradDeb">GitHub</a><a href="https://public.tableau.com/app/profile/shraddha.debata2941/vizzes">Tableau</a></div>
+ </div>
+ <div class="board">
+  <svg id="net" role="group" aria-label="Chip routing puzzle with movable pins"></svg>
+  <div class="ctl">
+   <p>Drag the white pins. The router joins them with as little wire as it can, adding round junctions where they save length. This is the problem behind <a href="#nn-steiner">NN-Steiner</a>, solved here by a simple classical heuristic.</p>
+   <div><button id="st" aria-pressed="true">With junctions</button><button id="mst" aria-pressed="false">Without</button><button id="new">New pins</button></div>
+   <p id="read" aria-live="polite"></p>
+  </div>
+ </div>
+</div>
+<section class="news"><div class="w"><div><h2>Latest</h2><small id="upd"></small></div><ul id="news"></ul></div></section>
+<section id="work"><div class="w"><h2>Projects</h2><div id="projs"></div><div class="two more" id="more"></div></div></section>
+<section id="experience" style="padding-top:0"><div class="w"><h2>Experience</h2><div id="jobs"></div></div></section>
+<section id="skills" class="violet skills"><div class="w"><h2>Skills</h2><dl id="sk"></dl></div></section>
+<section id="education" class="edu"><div class="w"><h2>Education and certifications</h2><ul id="ed"></ul></div></section>
+<section id="contact" class="sun end"><div class="w"><h2>Get in touch</h2><a class="mail" href="mailto:debatashraddha@gmail.com">debatashraddha@gmail.com</a><div class="go"><button id="copy">Copy email</button><a style="background:none;color:inherit" href="https://www.linkedin.com/in/shraddha-debata-59726094">Message on LinkedIn</a></div><footer>San José, California</footer></div></section>
+</main>
+<script src="content.js"></script>
+<script>{
+const S=window.SITE,$=i=>document.getElementById(i),e=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const pts=a=>`<ul class="pts">${a.map(x=>`<li>${e(x)}</li>`).join('')}</ul>`;
+const fig=f=>`<figure><figcaption>${e(f.title)}</figcaption>${f.type==='bars'?f.rows.map(r=>`<div class="row"><span>${e(r[0])}<b>${e(r[2])}</b></span><i style="width:${r[1]/f.scale*100}%"></i></div>`).join(''):`<ol class="steps">${f.rows.map(r=>`<li>${e(r)}</li>`).join('')}</ol>`}</figure>`;
+$('upd').textContent='Updated '+S.updated;
+$('news').innerHTML=S.updates.map(u=>`<li><time>${e(u[0])}</time><a href="${e(u[2])}">${e(u[1])}</a></li>`).join('');
+$('projs').innerHTML=S.projects.map(p=>`<article class="proj" id="${e(p.id)}"><div><h3>${e(p.title)}</h3><p class="meta">${e(p.when)}, ${e(p.where)}</p><p class="lead">${e(p.lead)}</p>${pts(p.points)}<p class="meta">Methods and tools: ${e(p.stack.join(', '))}</p></div>${fig(p.figure)}</article>`).join('');
+$('more').innerHTML=S.more.map(m=>`<div><h3>${e(m[0])}</h3><p class="meta">${e(m[1])}</p><p>${e(m[2])}</p></div>`).join('');
+$('jobs').innerHTML=S.jobs.map(j=>`<article class="job"><div>${j.stat?`<p class="num">${e(j.stat)}</p><p>${e(j.what)}</p>`:''}</div><div><h3>${e(j.org)}</h3><p class="meta">${e(j.role)}, ${e(j.when)}</p>${pts(j.points)}</div></article>`).join('');
+$('sk').innerHTML=S.skills.map(s=>`<div><dt>${e(s[0])}</dt><dd>${e(s[1])}</dd></div>`).join('');
+$('ed').innerHTML=S.education.map(d=>`<li><b>${e(d[0])}</b><span>${e(d[1])}</span><span class="meta">${e(d[2])}</span></li>`).join('');
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText('debatashraddha@gmail.com');$('copy').textContent='Copied'}catch{$('copy').textContent='Select the address above'}};
+
+// Routing: iterated 1-Steiner heuristic over the Hanan grid
+const svg=$('net'),G=26,start=[[.1,.2],[.3,.75],[.42,.16],[.52,.5],[.66,.86],[.72,.28],[.9,.6],[.16,.5],[.88,.12]];
+let pins=start.map(p=>[...p]),cols=20,rows=16,steiner=true,drag=-1;
+const at=p=>[1+Math.round(p[0]*(cols-2)),1+Math.round(p[1]*(rows-2))],d=(a,b)=>Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1]);
+function tree(n){const inn=[0],E=[];let L=0;const best=n.map((p,i)=>[d(p,n[0]),0]),out=new Set(n.keys());out.delete(0);
+ while(out.size){let k=-1;for(const i of out)if(k<0||best[i][0]<best[k][0])k=i;out.delete(k);L+=best[k][0];E.push([best[k][1],k]);for(const i of out){const q=d(n[i],n[k]);if(q<best[i][0])best[i]=[q,k]}}return{L,E}}
+function route(P){let n=[...P],t=tree(n);for(let r=0;r<P.length;r++){let b=null;for(const x of new Set(P.map(p=>p[0])))for(const y of new Set(P.map(p=>p[1]))){const q=tree([...n,[x,y]]);if(q.L<(b?b.L:t.L))b={L:q.L,c:[x,y]}}
+ if(!b)break;n.push(b.c);t=tree(n);
+ for(let i=n.length-1;i>=P.length;i--)if(t.E.filter(x=>x.includes(i)).length<3){const m=n.filter((_,j)=>j!==i),u=tree(m);if(u.L<=t.L){n=m;t=u}}}
+ return{n,...t}}
+function draw(){const w=svg.clientWidth,h=svg.clientHeight;if(!w)return;cols=Math.floor(w/G);rows=Math.floor(h/G);svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
+ const X=x=>x*G+(w-cols*G)/2,Y=y=>y*G+(h-rows*G)/2,P=pins.map(at),m=tree(P),s=route(P),r=steiner?s:{n:P,...m};
+ const blocks=[[0,0,.27,.34],[.31,0,.33,.24],[.7,.0,.3,.42],[0,.4,.2,.6],[.25,.4,.4,.3],[.25,.76,.27,.24],[.7,.48,.3,.2],[.57,.76,.43,.24]].map(b=>{const [x,y,a,c]=[b[0]*w,b[1]*h,b[2]*w,b[3]*h];let l='';for(let k=y+13;k<y+c-6;k+=13)l+=`M${x+8} ${k}H${x+a-8}`;return`<rect x="${x}" y="${y}" width="${a}" height="${c}" fill="#4c2ba8"/><path d="${l}" stroke="#5a37ba" stroke-width="3"/>`}).join('');
+ const wires=r.E.map(([a,b])=>{const p=r.n[a],q=r.n[b];return`M${X(p[0])} ${Y(p[1])}H${X(q[0])}V${Y(q[1])}`}).join('');
+ const f=document.activeElement?.dataset?.i;
+ svg.innerHTML=blocks+`<path d="${wires}" transform="translate(4 5)" fill="none" stroke="#241060" stroke-width="9" stroke-linejoin="round"/><path d="${wires}" fill="none" stroke="#ffd32a" stroke-width="8" stroke-linejoin="round"/>`+r.n.slice(P.length).map(p=>`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="9" fill="#ff5b3a" stroke="#ffd32a" stroke-width="3"/>`).join('')
+ +P.map((p,i)=>`<g class="pin" data-i="${i}" tabindex="0" role="button" aria-label="Pin ${i+1}, arrow keys move it"><circle cx="${X(p[0])}" cy="${Y(p[1])}" r="23" fill="transparent"/><rect x="${X(p[0])-11+3}" y="${Y(p[1])-11+4}" width="22" height="22" fill="#241060"/><rect class="p" x="${X(p[0])-11}" y="${Y(p[1])-11}" width="22" height="22" fill="#fff" stroke="#1c1038" stroke-width="3"/></g>`).join('');
+ if(f!=null)svg.querySelector(`[data-i="${f}"]`)?.focus({preventScroll:true});
+ const cut=m.L?Math.round((1-s.L/m.L)*100):0;
+ $('read').textContent=`${r.L} units of wire. `+(steiner?(cut?`Junctions save ${cut}%.`:'Junctions save nothing here.'):(cut?`Junctions would save ${cut}%.`:'Junctions would not help here.'))}
+svg.addEventListener('pointerdown',v=>{const g=v.target.closest('.pin');if(g){drag=+g.dataset.i;v.preventDefault()}});
+// Listeners sit on window because every redraw replaces the pin being dragged
+addEventListener('pointermove',v=>{if(drag<0)return;const b=svg.getBoundingClientRect(),c=x=>Math.max(0,Math.min(1,x));pins[drag]=[c((v.clientX-b.left)/b.width),c((v.clientY-b.top)/b.height)];draw()});
+for(const n of['pointerup','pointercancel'])addEventListener(n,()=>drag=-1);
+svg.addEventListener('touchmove',v=>{if(drag>=0)v.preventDefault()},{passive:false});
+svg.addEventListener('keydown',v=>{const k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[v.key],i=v.target.dataset?.i;if(!k||i==null)return;v.preventDefault();const a=at(pins[i]);pins[i]=[(a[0]+k[0]-1)/(cols-2),(a[1]+k[1]-1)/(rows-2)].map(x=>Math.max(0,Math.min(1,x)));draw()});
+const mode=b=>{steiner=b;$('st').setAttribute('aria-pressed',b);$('mst').setAttribute('aria-pressed',!b);draw()};
+$('st').onclick=()=>mode(true);$('mst').onclick=()=>mode(false);
+$('new').onclick=()=>{const u=[];while(u.length<9){const p=[Math.random(),Math.random()];if(u.every(q=>d(at(p),at(q))>3))u.push(p)}pins=u;draw()};
+const ro=new ResizeObserver(draw);ro.observe(svg);draw();
+if(location.hash.length>1)document.getElementById(location.hash.slice(1))?.scrollIntoView();
+}</script></body></html>
