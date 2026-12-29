@@ -3,6 +3,10 @@
 window.SITE = {
   updated: "December 2026",
 
+  // Where "Book a 1:1" requests are sent: the address of a form service or your own endpoint that accepts a JSON POST.
+  // While this is empty, the form opens a filled-in email draft for the visitor to send.
+  bookingEndpoint: "",
+
   updates: [
     ["Dec 2026", "Built a PDF question-answering prototype that cites the page behind each answer.", "#pdf-rag"],
     ["Oct 2026", "ColdChain Guardian took 2nd place in the AWS challenge after a 30-hour build.", "#coldchain"],
@@ -10,50 +14,54 @@ window.SITE = {
     ["Aug 2026", "Started the M.S. in Artificial Intelligence at San José State University.", "#education"]
   ],
 
-  // figure types: bars [label, value, shown value], steps [text], scale = value of a full-width bar
+  // shape is the particle drawing beside the project: chip, vial, pages or clusters
+  // stats: up to two [figure, what it measures]
   projects: [
     {
-      id: "nn-steiner", title: "NN-Steiner: neural routing for chips", when: "Fall 2026", where: "San José State, team of three",
-      lead: "Joining a chip’s pins with the least wire is the rectilinear Steiner minimum tree problem. The team reproduced an AAAI 2024 method that mixes a neural network with a classical algorithm, and I led evaluation and benchmarking.",
+      id: "nn-steiner", shape: "chip", title: "Neural routing for chips", when: "NN-Steiner, Fall 2026. San José State, team of three",
+      lead: "Joining a chip’s pins with the least wire is a famously hard problem. My team reproduced an AAAI 2024 method that pairs a neural network with a classical algorithm. I led evaluation and benchmarking.",
+      stats: [["2.73%", "above optimal wirelength, our reproduction"], ["2.65%", "above optimal, as published"]],
       points: [
         "Evaluated quadtree partitioning, portal prediction and GeoSteiner refinement.",
         "Compared wirelength against the GeoSteiner, FLUTE and REST baselines.",
         "Examined a 0.90 prediction threshold where the paper used 0.95, and documented what made the result hard to reproduce.",
         "Investigated extensions that balance wirelength with congestion and delay."
       ],
-      figure: { type: "bars", title: "Wirelength above optimal (lower is better)", scale: 3, rows: [["Team reproduction", 2.73, "2.73%"], ["Published paper", 2.65, "2.65%"]] },
-      stack: ["Neural combinatorial optimization", "GeoSteiner", "FLUTE", "REST"]
+      stack: "Neural combinatorial optimization, GeoSteiner, FLUTE, REST"
     },
     {
-      id: "coldchain", title: "ColdChain Guardian: safe insulin in a power cut", when: "Oct 2026", where: "AWS hackathon, team of four",
-      lead: "An LLM decision-support prototype, built in just over 30 hours, that helps pharmacists and patients protect and find insulin during an outage. It earned 2nd place in the AWS challenge.",
+      id: "coldchain", shape: "vial", title: "Keeping medicine cold in a power cut", when: "ColdChain Guardian, Oct 2026. AWS hackathon, team of four",
+      lead: "An LLM decision-support prototype that helps pharmacists and patients protect and find medications that need refrigeration during an emergency power cut. I designed the guardrails that decide what it may say and when it must hand over.",
+      stats: [["2nd place", "in the AWS challenge"], ["30+ hours", "from idea to prototype"]],
       points: [
-        "Joined pharmacist and patient workflows, an AI chatbot and map-based pharmacy navigation in one app.",
-        "Designed the guardrails that decide what the assistant may say and when it must hand over."
+        "Grounds answers in verified storage guidance and flags claims the guidance does not support.",
+        "Limits exposure of patient data and escalates unsafe decisions.",
+        "Joins pharmacist and patient workflows, an AI chatbot and map-based pharmacy navigation in one app, with insulin as the prototype’s use case."
       ],
-      figure: { type: "steps", title: "What the guardrails do", rows: ["Ground answers in verified storage guidance", "Flag claims the guidance does not support", "Limit exposure of patient data", "Escalate unsafe decisions"] },
-      stack: ["Amazon Bedrock", "Python", "Streamlit", "AWS Kiro"]
+      stack: "Amazon Bedrock, Python, Streamlit, AWS Kiro"
     },
     {
-      id: "pdf-rag", title: "PDF question answering with RAG", when: "Dec 2026", where: "Freelance project",
-      lead: "A retrieval-augmented prototype that answers questions about a PDF and shows its evidence, with page-level citations beside the retrieved text.",
+      id: "pdf-rag", shape: "pages", title: "Answers that cite the page", when: "PDF question answering with RAG, Dec 2026. Freelance project",
+      lead: "Ask a PDF a question and get an answer with page-level citations, next to the passages it was drawn from.",
+      stats: [["384", "dimensions in each MiniLM embedding"], ["Top-k", "retrieval by cosine similarity"]],
       points: [
-        "Runs Qwen2.5 through Hugging Face Transformers and PyTorch, with fallback between GPU and CPU models.",
-        "Serves the whole flow through a Gradio interface."
+        "Extracts text from the PDF and splits it into overlapping, token-aware chunks.",
+        "Generates answers with Qwen2.5 through Hugging Face Transformers and PyTorch, with fallback between GPU and CPU models.",
+        "Shows citations and retrieved evidence in a Gradio interface."
       ],
-      figure: { type: "steps", title: "From file to answer", rows: ["Extract text from the PDF", "Split into overlapping, token-aware chunks", "Embed with MiniLM in 384 dimensions", "Retrieve the top matches by cosine similarity", "Answer with Qwen2.5 and cite the page"] },
-      stack: ["Python", "PyTorch", "Hugging Face", "MiniLM", "Qwen2.5", "Gradio"]
+      stack: "Python, PyTorch, Hugging Face, MiniLM, Qwen2.5, Gradio"
     },
     {
-      id: "emotion", title: "Fine-grained emotion in app reviews", when: "Fall 2026", where: "San José State",
-      lead: "A reproduction of a published NLP study that assigns several emotions to one sentence, using 1,112 review sentences from 257 apps.",
+      id: "emotion", shape: "clusters", title: "Reading emotion, fine-grained", when: "Multi-label emotion classification, Fall 2026. San José State",
+      lead: "One sentence can carry several emotions. I reproduced a published NLP study on 1,112 review sentences from 257 apps, and the gap between these two scores shows how much the rare emotions suffer.",
+      stats: [["0.51", "micro-F1, logistic regression baseline"], ["0.30", "macro-F1, same baseline"]],
       points: [
         "Audited label distributions and multi-label annotations before modelling.",
         "Built TF-IDF features with one-vs-rest logistic regression and SVM classifiers, tuned by grid search.",
-        "Swept decision thresholds from 0.10 to 0.90 to study class imbalance. The gap between the two scores shows how much the rare emotions suffer."
+        "Swept decision thresholds from 0.10 to 0.90 to study class imbalance."
       ],
-      figure: { type: "bars", title: "Logistic regression baseline, held-out F1", scale: 1, rows: [["Micro-F1", 0.51, "0.51"], ["Macro-F1", 0.30, "0.30"]] },
-      stack: ["scikit-learn", "TF-IDF", "Logistic regression", "SVM"]
+      stack: "scikit-learn, TF-IDF, logistic regression, SVM",
+      note: "The clusters are an illustration, not the study’s data."
     }
   ],
 
@@ -63,16 +71,17 @@ window.SITE = {
   ],
 
   jobs: [
-    { org: "Mercor", role: "Analytics Engineer", when: "Jul 2025 – Aug 2026", stat: "+15%", what: "diagnostic vision model accuracy",
-      points: ["Audited X-ray and clinical imaging training data for quality and annotation consistency, reducing labeling inconsistencies 30%.",
+    { org: "Mercor", role: "Analytics Engineer", when: "Jul 2025 – Aug 2026", stat: "+15%", what: "vision model accuracy",
+      points: ["Improved a diagnostic computer vision model’s accuracy 15%.",
+        "Audited X-ray and clinical imaging training data for quality and annotation consistency, reducing labeling inconsistencies 30%.",
         "Designed LLM evaluation rubrics and reviewer calibration workflows for repeatable model assessments.",
         "Ran A/B tests and quasi-experiments on ranking algorithms, improving match-quality scores 18%.",
         "Built dbt models and self-service dashboards, reducing query latency 55%."] },
     { org: "WeVote", role: "Program Manager, Data Analytics", when: "Apr 2024 – Jul 2025", stat: "+25%", what: "voter outreach",
       points: ["Owned the analytics roadmap, KPI definitions and dashboards for civic engagement programs.",
         "Automated end-to-end pipelines in Python, SQL and Tableau, raising data quality 40% and workflow efficiency 70%."] },
-    { org: "Micron Technology", role: "Data Analyst, Process Control Systems", when: "Feb 2022 – Mar 2024", stat: "−20%", what: "tool failures, across 30+ wet-process tools",
-      points: ["Deployed and maintained fault-detection models, increasing uptime 15% through proactive monitoring.",
+    { org: "Micron Technology", role: "Data Analyst, Process Control Systems", when: "Feb 2022 – Mar 2024", stat: "−50%", what: "manual work",
+      points: ["Deployed and maintained fault-detection models on 30+ wet-process tools, reducing tool failures 20% and increasing uptime 15%.",
         "Applied statistical process control and run-to-run control to find equipment anomalies and support predictive maintenance.",
         "Wrote Python and BigQuery scripts on GCP that cut manual work 50% and improved yield 10%.",
         "Led 25+ partnerships with data science, manufacturing and operations, improving operational efficiency 15%."] },
@@ -83,6 +92,9 @@ window.SITE = {
       points: ["Supported deployment, maintenance and troubleshooting of devices in clinical environments.",
         "Worked with R&D and field teams to trace recurring device failures to root causes and correct them."] }
   ],
+
+  // Example questions under the Ask box. The first one is answered when the page opens.
+  asks: ["LLM evaluation", "Semiconductor experience", "Healthcare and computer vision", "A/B testing", "Which cloud platforms?"],
 
   skills: [
     ["Machine learning", "Classification, regression, anomaly detection, predictive maintenance, NLP, recommender systems, feature engineering, hyperparameter tuning"],
