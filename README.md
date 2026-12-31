@@ -10,6 +10,6 @@ Plain static files, no build step. Host `index.html`, `app.js` and `content.js` 
 
 ## Hosting on GitHub Pages
 
-Settings, Pages, "Deploy from a branch", branch `main`, folder `/ (root)`. Every push to `main` goes live at https://shraddeb.github.io/SD_Portfolio/
+Settings, Pages, "Deploy from a branch", branch `main`, folder `/ (root)`. Every push to `main` goes live at https://shraddeb.github.io/
 
 `share.png` is the picture shown when the link is shared. If the address changes, update the links to it at the top of `index.html`.
